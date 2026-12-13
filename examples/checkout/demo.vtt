@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.642
+<v Eliza>This is an example of the Video Findings Skill. A team has updated its checkout, and a reviewer is trying standard delivery.</v>
+
+00:00:07.467 --> 00:00:21.302
+<v Christian>Standard delivery. Continue. Nothing happens. I'll try again. Still nothing. That's frustrating. I expected the next step, or a message telling me what to fix.</v>
+
+00:00:21.633 --> 00:00:27.120
+<v Christian>The discount message is covering part of the total. I have to look around it to see what I'm paying.</v>
+
+00:00:27.467 --> 00:00:33.125
+<v Christian>The item prices do add up, though. Seventy-nine plus twenty-four is a hundred and three.</v>
+
+00:00:34.233 --> 00:00:40.986
+<v Eliza>Give your coding assistant the screen recording and ask it to run the Video Findings Skill. It transcribes the audio on your Mac.</v>
+
+00:00:41.600 --> 00:00:49.362
+<v Eliza>The timestamps in the transcript guide the skill to the moments the reviewer describes. It saves the screenshots that help explain each observation.</v>
+
+00:00:50.067 --> 00:00:58.341
+<v Eliza>In the Markdown report, the first note says Continue gave no visible response after two attempts. You can check the timestamp and see where it happened.</v>
+
+00:00:58.667 --> 00:01:02.539
+<v Eliza>The second note shows where the discount message overlaps the total.</v>
+
+00:01:02.867 --> 00:01:05.865
+<v Eliza>The third captures what worked: the item prices add up.</v>
+
+00:01:06.533 --> 00:01:11.956
+<v Eliza>Review the report, then share the notes your team needs. You'll find the Video Findings Skill on GitHub.</v>

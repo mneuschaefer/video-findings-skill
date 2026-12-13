@@ -1,241 +1,110 @@
-# Video Findings
+# Video Findings Skill
 
-**Turn narrated screen recordings into structured findings—with the relevant
-evidence already attached.**
+**Test apps. Think out loud.**
 
-Record a product, website, prototype, design, or test session and talk through
-what you notice. Video Findings turns the recording into a draft you can
-review, refine, and reuse—without somebody watching the whole session again.
+Record your screen and say what works, where you get stuck, or what you’re
+unsure about. Give the recording to your coding assistant. The skill turns
+what you said into a Markdown report with screenshots and timestamps.
 
-[![Video Findings: screen recording → transcript → findings](assets/video-findings-hero-v5-1280.webp)](assets/video-findings-hero-v5.png)
+A skill is a set of instructions and tools that your coding assistant can run.
+Video Findings works with Codex, Claude Code, and OpenCode on macOS.
 
-## See it in action
+[![Video Findings Skill turns a narrated screen recording into a transcript and a finding with its screenshot and timestamp](assets/video-findings-hero-v5-1280.webp)](assets/video-findings-hero-v5.png)
 
-### 1. Record a narrated walkthrough
+[Watch the demo](#from-checkout-test-to-review-report) · [Read the example report](examples/checkout/report.md) · [Install the skill](#install-with-your-ai-assistant)
 
-https://github.com/user-attachments/assets/72a8eb95-5286-426f-9121-d1bfc5d8d3db
+Looking for the Mac app? Visit [videofindings.com](https://videofindings.com).
 
-*Voices by [ElevenLabs](https://elevenlabs.io) ([Eliza](https://elevenlabs.io/app/voice-library?voiceId=ut2XM2wJyIZLTtW6lFzZ), [Tom](https://elevenlabs.io/app/voice-library?voiceId=U4Y0Z2HmYcQYMkJB8hrg)).*
+## From checkout test to review report
 
-Watch the **64-second demo**: an experienced reviewer tests a checkout, reports
-two issues, and calls out something that works. His observations become neutral
-notes with selected screenshots. The workflow can run entirely with local AI;
-the output can be configured for tickets, user stories, or other formats.
+A team has updated its checkout. The reviewer tries standard delivery,
+comments on two things that get in the way, and points out what works.
 
-### 2. Turn the narration into a local timestamped index
+> “That's frustrating. I expected the next step, or a message telling me
+> what to fix.”
 
-The recording is transcribed locally. One reviewer observation is:
+https://github.com/user-attachments/assets/0e3e1e6f-534d-42fa-9573-5edda51d2d16
 
-```text
-00:07.837–00:17.868
-Standard delivery. Continue. Nothing. Once more. Come on, you blasted button!
-Take me to the next step, or tell me what's wrong!
-```
+The demo follows the recording into the local transcript, shows how the skill
+uses timestamps to find screenshots, and walks through all three findings in
+the Markdown report. [Read the complete transcript](examples/checkout/transcript.md).
+Eliza narrates and Christian voices the reviewer (both via ElevenLabs).
 
-The timestamps identify where visual evidence is worth inspecting.
-[Open the complete transcript](examples/narrated-demo-transcript.md), including
-the narrator's introduction and explanation of the workflow.
+## What you need
 
-### 3. Produce the reviewable report
+- A Mac and a coding assistant that can read local files, run commands, and
+  view images. Use Codex, Claude Code, or OpenCode with local access.
+- Python 3.10 or later, plus FFmpeg and FFprobe for reading video and extracting
+  screenshots. Your assistant can check what is already installed.
+- A local screen recording in MP4 or MOV and either a local speech-to-text tool
+  or a matching timestamped transcript in VTT or SRT format. If you already have
+  a transcript, the skill can use it directly.
 
-The reviewer's three observations become neutral notes:
-
-```text
-00:07.837 — Continue gives no visible response
-After two clicks, the reviewer sees no response. He expects the next step
-or an error explaining what needs attention.
-
-00:18.018 — Discount message overlaps the total
-The reviewer reports that the discount message partially covers the total,
-making the amount awkward to read.
-
-00:25.274 — Item prices add up correctly
-The reviewer confirms that the item prices add up: $79 + $24 = $103.
-```
-
-Every finding includes its selected screenshot directly in the report and links
-back to the complete transcript. **[Open the resulting findings report](examples/narrated-demo-report.md).**
-
-**Recording → local transcript → evidence-backed report.** Everything below
-explains how that workflow stays fast, local-first, and adaptable.
+[Input formats](docs/input-formats.md) · [macOS setup](docs/setup-macos.md)
 
 ## Install with your AI assistant
 
-There is **one installation package for every supported local agent**:
-**[download `video-findings.zip`](https://github.com/mneuschaefer/video-findings/releases/latest/download/video-findings.zip)**.
-
-Copy this into Codex, Claude Code, or OpenCode:
+Paste this into Codex, Claude Code, or OpenCode:
 
 ```text
-Install the portable Video Findings skill from https://github.com/mneuschaefer/video-findings/releases/latest/download/video-findings.zip in this agent's standard skill directory. Read SKILL.md first, create the ignored local preferences file from the included template, show me the read-only setup plan, reuse compatible local transcription tools and models, ask before installing or downloading anything, keep my recordings local, and verify the setup with the included demo.
+Install the Video Findings skill for this assistant from
+https://github.com/mneuschaefer/video-findings/releases/latest/download/video-findings.zip
+Read SKILL.md, check my local setup, and show me what is missing.
+Ask before installing tools or downloading a model, then verify the setup
+with the included demo.
 ```
 
-Then give it a recording:
-
-```text
-Turn this narrated screen recording into reviewable findings: /path/to/recording.mov
-```
-
-### Where each agent loads it
-
-Extract the ZIP once. It contains one folder named `video-findings`. Place that
-folder in the location for your agent:
-
-| Agent | Skill location |
-|---|---|
-| **Codex** | `~/.codex/skills/video-findings` |
-| **Claude Code** | `~/.claude/skills/video-findings` |
-| **OpenCode** | `~/.config/opencode/skills/video-findings`, or reuse the Claude Code location |
-
-The same ZIP covers all three harnesses; only the installation directory differs.
-OpenCode also discovers the Claude-compatible location directly. On the GitHub
-release page, ignore the automatically generated **Source code** archives unless
-you actually want the repository source rather than the installable skill.
-
-The package includes the narrated demo and its matching VTT as a reference.
-During setup, the assistant should transcribe the demo afresh and compare the
-result afterward—not use the included VTT instead of testing transcription.
-
-The complete local workflow requires macOS, local file and image access, Python
-3.10+, and FFmpeg/FFprobe; Claude.ai without local execution can read the
-instructions but cannot process a recording stored only on your Mac.
-
-## What it does
-
-Video Findings is useful for anyone who regularly works through longer,
-information-dense material on screen and wants to turn their running commentary
-into usable context or findings. That can be a critical review of an interface,
-a recorded test session, a design walkthrough, or simply a way to capture and
-structure your own thinking.
-
-**Record → speak naturally → transcribe locally → locate relevant moments →
-attach evidence → review and refine → reuse as issues or reports**
-
-The transcript is the index. Its timestamps locate the relevant moments, so the
-workflow can inspect and extract only the visual evidence that matters.
-
-### Choose the output
-
-By default, Video Findings creates one readable `Video Findings.md` with
-timestamped findings, relevant images, and a link to the complete transcript.
-For a one-off change, simply ask for a different format in your prompt.
-
-During installation, the assistant creates this ignored local structure from
-the included template:
-
-```text
-.video-findings/
-└── preferences.md
-```
-
-The user does not need to edit it. Simply tell the assistant, for example,
-“Remember for this project that reports should be in German and named
-`Review.md`.” The assistant can save that choice after confirmation.
-
-The entire `.video-findings/` directory is ignored by Git and excluded from
-release packages, so local choices do not modify the shared skill. Current
-prompts always take precedence. Do not store passwords or API keys there.
-Repository maintainers can still edit [`SKILL.md`](SKILL.md) to change the
-published default. You can also keep the standard report and pass it to another
-skill, for example to create Jira tickets or user stories in your team's format.
-
-## Local First by default
-
-Video Findings uses **cheap local signals to decide what expensive multimodal
-reasoning actually needs to see**.
-
-- **Local transcription** keeps the complete recording on your Mac.
-- **Transcript-guided analysis** replaces frame-by-frame analysis of the whole video.
-- **Selective evidence** means screenshots or clips are extracted only around relevant moments.
-- **Explicit escalation** means nothing is uploaded automatically.
-
-This is a product choice: it reduces unnecessary context, processing time,
-cost, and data transfer. If you use a cloud-hosted agent, only the transcript or
-evidence you provide to that agent is subject to its provider's data handling.
-
-## Optional screen annotation
-
-A lightweight **live screen-annotation tool** can make the evidence clearer.
-While recording, activate its overlay, draw a rectangle, circle, arrow, or
-highlight, explain the point, clear the mark, and continue. Drawing mode should
-capture pointer input so it cannot accidentally click or modify the application
-underneath.
-
-For macOS, [Quick Draw](https://github.com/maxchuquimia/quickdraw) is a small,
-open-source example. It provides keyboard-selected drawing tools and uses
-`Esc` to clear the overlay and then return to the underlying app. Build it from
-source with Xcode, or use the inexpensive
-[Mac App Store build](https://apps.apple.com/app/quick-draw/id1459010006).
-Annotation is optional; Video Findings does not depend on a specific tool.
-
-## When a screenshot is not enough
-
-Flicker, animations, drag-and-drop, layout jumps, brief states, and other
-time-dependent behavior cannot always be proven with one frame. Video Findings
-can mark these findings as dynamic and preserve the relevant source interval.
-
-| Policy | What the workflow inspects | Trade-off |
-|---|---|---|
-| **Local First** — default | Local transcript, screenshots, and locally extracted clips | Most private, fast, and economical |
-| **Hybrid** — when needed | Only selected short clips go to a video-capable model after approval | More context for temporal issues with limited transfer |
-| **Cloud-heavy** — optional | Larger sections or the full recording | Broader visual analysis, but higher transfer, cost, and privacy impact |
-
-These are three policies within the same workflow, not separate skill variants.
-Start locally and escalate only the evidence that needs it.
-
-## Setup and supported input
-
-The current release supports **local `.mov` and `.mp4` recordings on macOS**,
-plus optional `.vtt` or `.srt` transcripts. QuickTime, the macOS screen recorder,
-and downloaded Teams recordings are supported paths.
+The check is part of the one-time setup. It can reuse a compatible local speech
+model you already have.
 
 <details>
-<summary><strong>Manual setup and first run</strong></summary>
+<summary>Install manually</summary>
 
-Run the read-only setup check first:
+Download [video-findings.zip](https://github.com/mneuschaefer/video-findings/releases/latest/download/video-findings.zip).
+Extract it and put the included skill folder where your assistant loads skills:
 
-```bash
-./scripts/setup-macos
-```
+| Assistant | Skills folder |
+| --- | --- |
+| Codex | `~/.codex/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| OpenCode | `~/.config/opencode/skills/` |
 
-After reviewing the plan, install only the missing dependencies and one local
-transcription model:
-
-```bash
-./scripts/setup-macos --install
-```
-
-Then place a recording in `input/` and ask your assistant to analyze it. See
-[macOS setup](docs/setup-macos.md) for backend and model choices, and
-[input formats](docs/input-formats.md) for details.
+Follow the [macOS setup guide](docs/setup-macos.md) to check dependencies and
+verify the local transcriber with the bundled demo.
 
 </details>
 
-No configuration is required for the default analysis policy. Transcription
-setup is a one-time step: the assistant shows packages, model download size
-and location, then asks before installing. You can also install them yourself.
-A verified local transcriber is saved and reused; normal Parakeet MLX runs do
-not download models. See the [Mac installation recommendation](docs/setup-macos.md#recommended-one-time-setup-on-apple-silicon).
+## Try your first recording
 
-Advanced transcription
-and evidence settings are documented in [macOS setup](docs/setup-macos.md) and
-[temporal evidence](references/temporal-evidence.md).
+1. **Record your screen with the microphone on.** Use the macOS screen recorder
+   or QuickTime Player. As you test, say what you did, what happened, and what
+   you expected or liked.
+2. **Ask your assistant to run the skill.** Replace the example paths with your
+   recording and the folder where you want the report.
 
-## Known limitations
+   ```text
+   Use the Video Findings skill on /path/to/checkout.mov.
+   Save the report and its supporting files in /path/to/checkout-review.
+   ```
 
-- The complete workflow is currently tested on macOS, primarily Apple Silicon.
-- Transcript quality depends on audio, language, and the selected local model.
-- Screenshots provide orientation, not proof of motion. For clearly dynamic
-  findings, the report uses one orientation image and offers an optional short
-  clip with or without audio. A second image is reserved for a comparison of
-  two separately stable states.
-- Generated findings are drafts: review them before creating tickets or reports.
+3. **Open `Video Findings.md` and check the notes.** Each finding points to a
+   moment in the recording and includes a relevant screenshot when available.
+   The report links to the full transcript. Keep the report and its
+   `material/` folder together so the image and transcript links work.
+
+Share the findings your team needs. You can also ask for the report in a
+specific language or request a different format, such as a ticket draft. If
+an issue depends on motion, such as flicker or a drag-and-drop failure, you
+can ask for a short clip of the relevant moment.
+
+## Where the processing happens
+
+The skill transcribes and extracts screenshots on your Mac. If your coding
+assistant uses a cloud model to write the report, the text and images it receives
+are handled by that provider. [Privacy notes](docs/privacy.md)
 
 ## More detail
 
-[Output artifacts](docs/output-artifacts.md) ·
-[Architecture](docs/architecture.md) ·
-[Privacy](docs/privacy.md) ·
-[Report guidance](templates/dossier-guidance.md)
-
-Video Findings is under active development and licensed under [MIT](LICENSE).
+[Output files](docs/output-artifacts.md) · [Architecture](docs/architecture.md) ·
+[Motion and clips](references/temporal-evidence.md) ·
+[Skill instructions](SKILL.md) · [MIT license](LICENSE)
