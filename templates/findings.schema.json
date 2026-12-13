@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/mneuschaefer/video-findings/templates/findings.schema.json",
+  "$id": "https://github.com/mneuschaefer/video-findings-skill/templates/findings.schema.json",
   "title": "Video Findings results",
   "type": "object",
   "required": ["schema_version", "source_video", "transcript", "findings", "other_topics"],

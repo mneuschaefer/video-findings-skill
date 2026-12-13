@@ -48,7 +48,7 @@ Paste this into Codex, Claude Code, or OpenCode:
 
 ```text
 Install the Video Findings skill for this assistant from
-https://github.com/mneuschaefer/video-findings/releases/latest/download/video-findings.zip
+https://github.com/mneuschaefer/video-findings-skill/releases/latest/download/video-findings.zip
 Read SKILL.md, check my local setup, and show me what is missing.
 Ask before installing tools or downloading a model, then verify the setup
 with the included demo.
@@ -60,7 +60,7 @@ model you already have.
 <details>
 <summary>Install manually</summary>
 
-Download [video-findings.zip](https://github.com/mneuschaefer/video-findings/releases/latest/download/video-findings.zip).
+Download [video-findings.zip](https://github.com/mneuschaefer/video-findings-skill/releases/latest/download/video-findings.zip).
 Extract it and put the included skill folder where your assistant loads skills:
 
 | Assistant | Skills folder |
